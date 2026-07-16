@@ -13,7 +13,7 @@ repositories {
 }
 
 def runeLiteVersion = 'latest.release'
-def pluginMainClass = 'com.customoverheads.CustomOverheadsPlugin'
+def pluginMainClass = 'com.customoverheads.CustomOverheadsTest'
 
 dependencies {
 	compileOnly group: 'net.runelite', name:'client', version: runeLiteVersion

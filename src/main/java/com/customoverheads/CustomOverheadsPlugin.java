@@ -11,43 +11,33 @@ import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.ui.overlay.OverlayManager;
 
 @Slf4j
 @PluginDescriptor(
-	name = "Example"
+	name = "Custom Overheads"
 )
 public class CustomOverheadsPlugin extends Plugin
 {
 	@Inject
 	private Client client;
 
-	@Inject
-	private ExampleConfig config;
+    @Inject
+    private OverlayManager overlayManager;
 
-	@Override
-	protected void startUp() throws Exception
-	{
-		log.debug("Example started!");
-	}
+    @Inject
+    private PrayerOverlay prayerOverlay;
 
-	@Override
-	protected void shutDown() throws Exception
-	{
-		log.debug("Example stopped!");
-	}
+    @Override
+    protected void startUp()
+    {
+        overlayManager.add(prayerOverlay);
+    }
 
-	@Subscribe
-	public void onGameStateChanged(GameStateChanged gameStateChanged)
-	{
-		if (gameStateChanged.getGameState() == GameState.LOGGED_IN)
-		{
-			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "Example says " + config.greeting(), null);
-		}
-	}
+    @Override
+    protected void shutDown()
+    {
+        overlayManager.remove(prayerOverlay);
+    }
 
-	@Provides
-	ExampleConfig provideConfig(ConfigManager configManager)
-	{
-		return configManager.getConfig(ExampleConfig.class);
-	}
 }
